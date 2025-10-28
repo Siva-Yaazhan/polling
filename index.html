@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>உங்கள் குரல் – Your Voice | Tamil Nadu 2026 Election Poll</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e293b 100%);
+      min-height: 100vh;
+      position: relative;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(to right, #fbbf24, #f97316, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    }
+    
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(251, 191, 36, 0.5);
+      animation: float 20s infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      25% { transform: translateY(-100px) translateX(50px); }
+      50% { transform: translateY(-50px) translateX(100px); }
+      75% { transform: translateY(-150px) translateX(50px); }
+    }
+    
+    .candidate-card {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .candidate-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(251, 191, 36, 0.3);
+    }
+    
+    .candidate-card.selected {
+      border: 2px solid #fbbf24;
+      box-shadow: 0 0 30px rgba(251, 191, 36, 0.5);
+    }
+    
+    .map-container {
+      width: 100%;
+      height: 400px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: #fbbf24;
+      position: absolute;
+      animation: confetti-fall 3s linear;
+    }
+    
+    @keyframes confetti-fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+    }
+    
+    .search-input {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 12px;
+      width: 100%;
+      font-size: 16px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+    
+    .search-input:focus {
+      border-color: #fbbf24;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+    }
+    
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .constituency-option {
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .constituency-option:hover {
+      background: rgba(251, 191, 36, 0.2);
+    }
+    
+    .dropdown {
+      max-height: 400px;
+      overflow-y: auto;
+      background: rgba(30, 41, 59, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+    
+    .dropdown::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    .dropdown::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+    }
+    
+    .dropdown::-webkit-scrollbar-thumb {
+      background: rgba(251, 191, 36, 0.5);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+    const { motion, AnimatePresence } = window.Motion;
+    
+    // Constituencies data
+    const constituencies = [
+      { id: 1, name: "Gummidipoondi", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 2, name: "Ponneri", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 3, name: "Tiruttani", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 4, name: "Thiruvallur", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 5, name: "Poonamallee", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 6, name: "Avadi", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 7, name: "Maduravoyal", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 8, name: "Ambattur", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 9, name: "Madavaram", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 10, name: "Thiruvottiyur", region: "Tiruvallur", district: "Tiruvallur" },
+      { id: 11, name: "Dr. Radhakrishnan Nagar", region: "Chennai", district: "Chennai" },
+      { id: 12, name: "Perambur", region: "Chennai", district: "Chennai" },
+      { id: 13, name: "Kolathur", region: "Chennai", district: "Chennai" },
+      { id: 14, name: "Villivakkam", region: "Chennai", district: "Chennai" },
+      { id: 15, name: "Thiru-Vi-Ka-Nagar", region: "Chennai", district: "Chennai" },
+      { id: 16, name: "Egmore", region: "Chennai", district: "Chennai" },
+      { id: 17, name: "Royapuram", region: "Chennai", district: "Chennai" },
+      { id: 18, name: "Harbour", region: "Chennai", district: "Chennai" },
+      { id: 19, name: "Chepauk-Thiruvallikeni", region: "Chennai", district: "Chennai" },
+      { id: 20, name: "Thousand Lights", region: "Chennai", district: "Chennai" },
+      { id: 21, name: "Anna Nagar", region: "Chennai", district: "Chennai" },
+      { id: 22, name: "Virugampakkam", region: "Chennai", district: "Chennai" },
+      { id: 23, name: "Saidapet", region: "Chennai", district: "Chennai" },
+      { id: 24, name: "Thiyagaraya Nagar", region: "Chennai", district: "Chennai" },
+      { id: 25, name: "Mylapore", region: "Chennai", district: "Chennai" },
+      { id: 26, name: "Velachery", region: "Chennai", district: "Chennai" },
+      { id: 27, name: "Sholinganallur", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 28, name: "Alandur", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 29, name: "Sriperumbudur", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 30, name: "Pallavaram", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 31, name: "Tambaram", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 32, name: "Chengalpattu", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 33, name: "Thiruporur", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 34, name: "Cheyyur", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 35, name: "Madurantakam", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 36, name: "Uthiramerur", region: "Chengalpattu", district: "Chengalpattu" },
+      { id: 37, name: "Kancheepuram", region: "Kancheepuram", district: "Kancheepuram" },
+      { id: 38, name: "Arakkonam", region: "Ranipet", district: "Ranipet" },
+      { id: 39, name: "Sholingur", region: "Ranipet", district: "Ranipet" },
+      { id: 40, name: "Katpadi", region: "Vellore", district: "Vellore" },
+      { id: 41, name: "Ranipet", region: "Ranipet", district: "Ranipet" },
+      { id: 42, name: "Arcot", region: "Ranipet", district: "Ranipet" },
+      { id: 43, name: "Vellore", region: "Vellore", district: "Vellore" },
+      { id: 44, name: "Anaikattu", region: "Vellore", district: "Vellore" },
+      { id: 45, name: "Kilvaithinankuppam", region: "Tiruvannamalai", district: "Tiruvannamalai" },
+      { id: 46, name: "Gudiyattam", region: "Vellore", district: "Vellore" },
+      { id: 47, name: "Vaniyambadi", region: "Tirupattur", district: "Tirupattur" },
+      { id: 48, name: "Ambur", region: "Tirupattur", district: "Tirupattur" },
+      { id: 49, name: "Jolarpet", region: "Tirupattur", district: "Tirupattur" },
+      { id: 50, name: "Tirupattur", region: "Tirupattur", district: "Tirupattur" },
+      { id: 51, name: "Uthangarai", region: "Krishnagiri", district: "Krishnagiri" },
+      { id: 52, name: "Bargur", region: "Krishnagiri", district: "Krishnagiri" },
+      { id: 53, name: "Krishnagiri", region: "Krishnagiri", district: "Krishnagiri" },
+      { id: 54, name: "Veppanahalli", region: "Krishnagiri", district: "Krishnagiri" },
+      { id: 55, name: "Hosur", region: "Krishnagiri", district: "Krishnagiri" },
+      { id: 56, name: "Thalli", region: "Krishnagiri", district: "Krishnagiri" },
+      { id: 57, name: "Palacode", region: "Dharmapuri", district: "Dharmapuri" },
+      { id: 58, name: "Pennagaram", region: "Dharmapuri", district: "Dharmapuri" },
+      { id: 59, name: "Dharmapuri", region: "Dharmapuri", district: "Dharmapuri" },
+      { id: 60, name: "Pappireddipatti", region: "Dharmapuri", district: "Dharmapuri" },
+      { id: 61, name: "Harur", region: "Dharmapuri", district: "Dharmapuri" },
+      { id: 62, name: "Chengam", region: "Tiruvannamalai", district: "Tiruvannamalai" },
+      { id: 63, name: "Tiruvannamalai", region: "Tiruvannamalai", district: "Tiruvannamalai" },
+      { id: 64, name: "Kilpennathur", region: "Tiruvannamalai", district: "Tiruvannamalai" },
+      { id: 65, name: "Kalasapakkam", region: "Tiruvannamalai", district: "Tiruvannamalai" },
+      { id: 66, name: "Polur", region: "Tiruvannamalai", district: "Tiruvannamalai" },
+      { id: 67, name: "Arani", region: "Tiruvannamalai", district: "Tiruvannamalai" },
+      { id: 68, name: "Cheyyar", region: "Tiruvannamalai", district: "Tiruvannamalai" },
+      { id: 69, name: "Vandavasi", region: "Tiruvannamalai", district: "Tiruvannamalai" },
+      { id: 70, name: "Gingee", region: "Villupuram", district: "Villupuram" },
+      { id: 71, name: "Mailam", region: "Villupuram", district: "Villupuram" },
+      { id: 72, name: "Tindivanam", region: "Villupuram", district: "Villupuram" },
+      { id: 73, name: "Vanur", region: "Villupuram", district: "Villupuram" },
+      { id: 74, name: "Villupuram", region: "Villupuram", district: "Villupuram" },
+      { id: 75, name: "Vikravandi", region: "Villupuram", district: "Villupuram" },
+      { id: 76, name: "Tirukkoyilur", region: "Villupuram", district: "Villupuram" },
+      { id: 77, name: "Ulundurpettai", region: "Kallakurichi", district: "Kallakurichi" },
+      { id: 78, name: "Rishivandiyam", region: "Kallakurichi", district: "Kallakurichi" },
+      { id: 79, name: "Sankarapuram", region: "Kallakurichi", district: "Kallakurichi" },
+      { id: 80, name: "Kallakurichi", region: "Kallakurichi", district: "Kallakurichi" },
+      { id: 81, name: "Gangavalli", region: "Salem", district: "Salem" },
+      { id: 82, name: "Attur", region: "Salem", district: "Salem" },
+      { id: 83, name: "Yercaud", region: "Salem", district: "Salem" },
+      { id: 84, name: "Omalur", region: "Salem", district: "Salem" },
+      { id: 85, name: "Mettur", region: "Salem", district: "Salem" },
+      { id: 86, name: "Edappadi", region: "Salem", district: "Salem" },
+      { id: 87, name: "Sankari", region: "Salem", district: "Salem" },
+      { id: 88, name: "Salem North", region: "Salem", district: "Salem" },
+      { id: 89, name: "Salem South", region: "Salem", district: "Salem" },
+      { id: 90, name: "Salem West", region: "Salem", district: "Salem" },
+      { id: 91, name: "Veerapandi", region: "Salem", district: "Salem" },
+      { id: 92, name: "Rasipuram", region: "Namakkal", district: "Namakkal" },
+      { id: 93, name: "Senthamangalam", region: "Namakkal", district: "Namakkal" },
+      { id: 94, name: "Namakkal", region: "Namakkal", district: "Namakkal" },
+      { id: 95, name: "Paramathi-Velur", region: "Namakkal", district: "Namakkal" },
+      { id: 96, name: "Tiruchengodu", region: "Namakkal", district: "Namakkal" },
+      { id: 97, name: "Kumarapalayam", region: "Namakkal", district: "Namakkal" },
+      { id: 98, name: "Erode East", region: "Erode", district: "Erode" },
+      { id: 99, name: "Erode West", region: "Erode", district: "Erode" },
+      { id: 100, name: "Modakkurichi", region: "Erode", district: "Erode" },
+      { id: 101, name: "Dharapuram", region: "Tiruppur", district: "Tiruppur" },
+      { id: 102, name: "Kangayam", region: "Tiruppur", district: "Tiruppur" },
+      { id: 103, name: "Perundurai", region: "Erode", district: "Erode" },
+      { id: 104, name: "Bhavani", region: "Erode", district: "Erode" },
+      { id: 105, name: "Anthiyur", region: "Erode", district: "Erode" },
+      { id: 106, name: "Gobichettipalayam", region: "Erode", district: "Erode" },
+      { id: 107, name: "Bhavanisagar", region: "Erode", district: "Erode" },
+      { id: 108, name: "Udhagamandalam", region: "Nilgiris", district: "Nilgiris" },
+      { id: 109, name: "Gudalur", region: "Nilgiris", district: "Nilgiris" },
+      { id: 110, name: "Coonoor", region: "Nilgiris", district: "Nilgiris" },
+      { id: 111, name: "Mettuppalayam", region: "Coimbatore", district: "Coimbatore" },
+      { id: 112, name: "Avanashi", region: "Tiruppur", district: "Tiruppur" },
+      { id: 113, name: "Tiruppur North", region: "Tiruppur", district: "Tiruppur" },
+      { id: 114, name: "Tiruppur South", region: "Tiruppur", district: "Tiruppur" },
+      { id: 115, name: "Palladam", region: "Tiruppur", district: "Tiruppur" },
+      { id: 116, name: "Sulur", region: "Coimbatore", district: "Coimbatore" },
+      { id: 117, name: "Kavundampalayam", region: "Coimbatore", district: "Coimbatore" },
+      { id: 118, name: "Coimbatore North", region: "Coimbatore", district: "Coimbatore" },
+      { id: 119, name: "Thondamuthur", region: "Coimbatore", district: "Coimbatore" },
+      { id: 120, name: "Coimbatore South", region: "Coimbatore", district: "Coimbatore" },
+      { id: 121, name: "Singanallur", region: "Coimbatore", district: "Coimbatore" },
+      { id: 122, name: "Kinathukadavu", region: "Coimbatore", district: "Coimbatore" },
+      { id: 123, name: "Pollachi", region: "Coimbatore", district: "Coimbatore" },
+      { id: 124, name: "Valparai", region: "Coimbatore", district: "Coimbatore" },
+      { id: 125, name: "Udumalpet", region: "Tiruppur", district: "Tiruppur" },
+      { id: 126, name: "Madathukulam", region: "Tiruppur", district: "Tiruppur" },
+      { id: 127, name: "Palani", region: "Dindigul", district: "Dindigul" },
+      { id: 128, name: "Oddanchatram", region: "Dindigul", district: "Dindigul" },
+      { id: 129, name: "Athoor", region: "Dindigul", district: "Dindigul" },
+      { id: 130, name: "Nilakkottai", region: "Dindigul", district: "Dindigul" },
+      { id: 131, name: "Natham", region: "Dindigul", district: "Dindigul" },
+      { id: 132, name: "Vedasandur", region: "Dindigul", district: "Dindigul" },
+      { id: 133, name: "Dindigul", region: "Dindigul", district: "Dindigul" },
+      { id: 134, name: "Aravakurichi", region: "Karur", district: "Karur" },
+      { id: 135, name: "Karur", region: "Karur", district: "Karur" },
+      { id: 136, name: "Krishnarayapuram", region: "Karur", district: "Karur" },
+      { id: 137, name: "Kulithalai", region: "Karur", district: "Karur" },
+      { id: 138, name: "Manapparai", region: "Tiruchirappalli", district: "Tiruchirappalli" },
+      { id: 139, name: "Srirangam", region: "Tiruchirappalli", district: "Tiruchirappalli" },
+      { id: 140, name: "Tiruchirappalli West", region: "Tiruchirappalli", district: "Tiruchirappalli" },
+      { id: 141, name: "Tiruchirappalli East", region: "Tiruchirappalli", district: "Tiruchirappalli" },
+      { id: 142, name: "Lalgudi", region: "Tiruchirappalli", district: "Tiruchirappalli" },
+      { id: 143, name: "Manachanallur", region: "Tiruchirappalli", district: "Tiruchirappalli" },
+      { id: 144, name: "Musiri", region: "Tiruchirappalli", district: "Tiruchirappalli" },
+      { id: 145, name: "Thuraiyur", region: "Tiruchirappalli", district: "Tiruchirappalli" },
+      { id: 146, name: "Perambalur", region: "Perambalur", district: "Perambalur" },
+      { id: 147, name: "Kunnam", region: "Perambalur", district: "Perambalur" },
+      { id: 148, name: "Ariyalur", region: "Ariyalur", district: "Ariyalur" },
+      { id: 149, name: "Jayankondam", region: "Ariyalur", district: "Ariyalur" },
+      { id: 150, name: "Tittakudi", region: "Cuddalore", district: "Cuddalore" },
+      { id: 151, name: "Vriddhachalam", region: "Cuddalore", district: "Cuddalore" },
+      { id: 152, name: "Neyveli", region: "Cuddalore", district: "Cuddalore" },
+      { id: 153, name: "Panruti", region: "Cuddalore", district: "Cuddalore" },
+      { id: 154, name: "Cuddalore", region: "Cuddalore", district: "Cuddalore" },
+      { id: 155, name: "Kurinjipadi", region: "Cuddalore", district: "Cuddalore" },
+      { id: 156, name: "Bhuvanagiri", region: "Cuddalore", district: "Cuddalore" },
+      { id: 157, name: "Chidambaram", region: "Cuddalore", district: "Cuddalore" },
+      { id: 158, name: "Kattumannarkoil", region: "Cuddalore", district: "Cuddalore" },
+      { id: 159, name: "Sirkazhi", region: "Mayiladuthurai", district: "Mayiladuthurai" },
+      { id: 160, name: "Mayiladuthurai", region: "Mayiladuthurai", district: "Mayiladuthurai" },
+      { id: 161, name: "Poompuhar", region: "Mayiladuthurai", district: "Mayiladuthurai" },
+      { id: 162, name: "Nagapattinam", region: "Nagapattinam", district: "Nagapattinam" },
+      { id: 163, name: "Kilvelur", region: "Nagapattinam", district: "Nagapattinam" },
+      { id: 164, name: "Vedaranyam", region: "Nagapattinam", district: "Nagapattinam" },
+      { id: 165, name: "Thiruthuraipoondi", region: "Tiruvarur", district: "Tiruvarur" },
+      { id: 166, name: "Mannargudi", region: "Tiruvarur", district: "Tiruvarur" },
+      { id: 167, name: "Thiruvarur", region: "Tiruvarur", district: "Tiruvarur" },
+      { id: 168, name: "Nannilam", region: "Tiruvarur", district: "Tiruvarur" },
+      { id: 169, name: "Thiruvidaimarudur", region: "Thanjavur", district: "Thanjavur" },
+      { id: 170, name: "Kumbakonam", region: "Thanjavur", district: "Thanjavur" },
+      { id: 171, name: "Papanasam", region: "Thanjavur", district: "Thanjavur" },
+      { id: 172, name: "Thiruvaiyaru", region: "Thanjavur", district: "Thanjavur" },
+      { id: 173, name: "Thanjavur", region: "Thanjavur", district: "Thanjavur" },
+      { id: 174, name: "Orathanadu", region: "Thanjavur", district: "Thanjavur" },
+      { id: 175, name: "Pattukkottai", region: "Thanjavur", district: "Thanjavur" },
+      { id: 176, name: "Peravurani", region: "Thanjavur", district: "Thanjavur" },
+      { id: 177, name: "Gandaravakottai", region: "Pudukkottai", district: "Pudukkottai" },
+      { id: 178, name: "Viralimalai", region: "Pudukkottai", district: "Pudukkottai" },
+      { id: 179, name: "Pudukkottai", region: "Pudukkottai", district: "Pudukkottai" },
+      { id: 180, name: "Alangudi", region: "Pudukkottai", district: "Pudukkottai" },
+      { id: 181, name: "Aranthangi", region: "Pudukkottai", district: "Pudukkottai" },
+      { id: 182, name: "Karaikudi", region: "Sivaganga", district: "Sivaganga" },
+      { id: 183, name: "Tirupathur", region: "Sivaganga", district: "Sivaganga" },
+      { id: 184, name: "Sivaganga", region: "Sivaganga", district: "Sivaganga" },
+      { id: 185, name: "Manamadurai", region: "Sivaganga", district: "Sivaganga" },
+      { id: 186, name: "Melur", region: "Madurai", district: "Madurai" },
+      { id: 187, name: "Madurai East", region: "Madurai", district: "Madurai" },
+      { id: 188, name: "Sholavandan", region: "Madurai", district: "Madurai" },
+      { id: 189, name: "Madurai North", region: "Madurai", district: "Madurai" },
+      { id: 190, name: "Madurai South", region: "Madurai", district: "Madurai" },
+      { id: 191, name: "Madurai Central", region: "Madurai", district: "Madurai" },
+      { id: 192, name: "Madurai West", region: "Madurai", district: "Madurai" },
+      { id: 193, name: "Thiruparankundram", region: "Madurai", district: "Madurai" },
+      { id: 194, name: "Thirumangalam", region: "Madurai", district: "Madurai" },
+      { id: 195, name: "Usilampatti", region: "Madurai", district: "Madurai" },
+      { id: 196, name: "Andipatti", region: "Theni", district: "Theni" },
+      { id: 197, name: "Periyakulam", region: "Theni", district: "Theni" },
+      { id: 198, name: "Bodinayakanur", region: "Theni", district: "Theni" },
+      { id: 199, name: "Cumbum", region: "Theni", district: "Theni" },
+      { id: 200, name: "Rajapalayam", region: "Virudhunagar", district: "Virudhunagar" },
+      { id: 201, name: "Srivilliputhur", region: "Virudhunagar", district: "Virudhunagar" },
+      { id: 202, name: "Sattur", region: "Virudhunagar", district: "Virudhunagar" },
+      { id: 203, name: "Sivakasi", region: "Virudhunagar", district: "Virudhunagar" },
+      { id: 204, name: "Virudhunagar", region: "Virudhunagar", district: "Virudhunagar" },
+      { id: 205, name: "Aruppukkottai", region: "Virudhunagar", district: "Virudhunagar" },
+      { id: 206, name: "Tiruchuli", region: "Ramanathapuram", district: "Ramanathapuram" },
+      { id: 207, name: "Paramakudi", region: "Ramanathapuram", district: "Ramanathapuram" },
+      { id: 208, name: "Tiruvadanai", region: "Ramanathapuram", district: "Ramanathapuram" },
+      { id: 209, name: "Ramanathapuram", region: "Ramanathapuram", district: "Ramanathapuram" },
+      { id: 210, name: "Mudhukulathur", region: "Ramanathapuram", district: "Ramanathapuram" },
+      { id: 211, name: "Vilathikulam", region: "Thoothukudi", district: "Thoothukudi" },
+      { id: 212, name: "Thoothukkudi", region: "Thoothukudi", district: "Thoothukudi" },
+      { id: 213, name: "Tiruchendur", region: "Thoothukudi", district: "Thoothukudi" },
+      { id: 214, name: "Srivaikuntam", region: "Thoothukudi", district: "Thoothukudi" },
+      { id: 215, name: "Ottapidaram", region: "Thoothukudi", district: "Thoothukudi" },
+      { id: 216, name: "Kovilpatti", region: "Thoothukudi", district: "Thoothukudi" },
+      { id: 217, name: "Sankarankovil", region: "Tenkasi", district: "Tenkasi" },
+      { id: 218, name: "Vasudevanallur", region: "Tenkasi", district: "Tenkasi" },
+      { id: 219, name: "Kadayanallur", region: "Tenkasi", district: "Tenkasi" },
+      { id: 220, name: "Tenkasi", region: "Tenkasi", district: "Tenkasi" },
+      { id: 221, name: "Alangulam", region: "Tenkasi", district: "Tenkasi" },
+      { id: 222, name: "Tirunelveli", region: "Tirunelveli", district: "Tirunelveli" },
+      { id: 223, name: "Ambasamudram", region: "Tirunelveli", district: "Tirunelveli" },
+      { id: 224, name: "Palayamkottai", region: "Tirunelveli", district: "Tirunelveli" },
+      { id: 225, name: "Nanguneri", region: "Tirunelveli", district: "Tirunelveli" },
+      { id: 226, name: "Radhapuram", region: "Tirunelveli", district: "Tirunelveli" },
+      { id: 227, name: "Kanniyakumari", region: "Kanniyakumari", district: "Kanniyakumari" },
+      { id: 228, name: "Nagercoil", region: "Kanniyakumari", district: "Kanniyakumari" },
+      { id: 229, name: "Colachal", region: "Kanniyakumari", district: "Kanniyakumari" },
+      { id: 230, name: "Padmanabhapuram", region: "Kanniyakumari", district: "Kanniyakumari" },
+      { id: 231, name: "Vilavancode", region: "Kanniyakumari", district: "Kanniyakumari" },
+      { id: 232, name: "Killiyoor", region: "Kanniyakumari", district: "Kanniyakumari" },
+      { id: 233, name: "Radhapuram", region: "Kanniyakumari", district: "Kanniyakumari" },
+      { id: 234, name: "Nagercoil", region: "Kanniyakumari", district: "Kanniyakumari" }
+    ];
+    
+    // Candidate data
+    const parties = [
+      {
+        id: 1,
+        name: "DMK",
+        nameTamil: "திமுக",
+        symbol: "☀️",
+        color: "#DC2626",
+        policies: ["Education", "Healthcare", "Youth Jobs"]
+      },
+      {
+        id: 2,
+        name: "AIADMK",
+        nameTamil: "அதிமுக",
+        symbol: "🍃",
+        color: "#059669",
+        policies: ["Agriculture", "Infrastructure", "Digital Access"]
+      },
+      {
+        id: 3,
+        name: "BJP",
+        nameTamil: "பாஜக",
+        symbol: "🪷",
+        color: "#F97316",
+        policies: ["Security", "Economy", "Tourism"]
+      },
+      {
+        id: 4,
+        name: "TVK",
+        nameTamil: "தமிழக வெற்றிக் கழகம்",
+        symbol: "🚩",
+        color: "#DC2626",
+        policies: ["Environment", "Transparency", "Innovation"]
+      }
+    ];
+    
+    // Translations
+    const translations = {
+      en: {
+        heroTitle: "Your Voice – Your Future",
+        heroSubtitle: "2026 Tamil Nadu Assembly Election Poll",
+        startVoting: "Start Voting",
+        selectConstituency: "Select Your Constituency",
+        searchPlaceholder: "Search constituency...",
+        chooseCandidate: "Choose Your Candidate",
+        voteSubmitted: "Your Vote Has Been Recorded!",
+        shareVote: "Share",
+        voteAgain: "Vote Again",
+        nota: "None of the Above (NOTA)",
+        poweredBy: "Powered by Lunai",
+        tagline: "Anonymous • Secure • Democratic",
+        nextStep: "Next",
+        prevStep: "Back",
+        submitVote: "Submit Vote",
+        thankYou: "Thank You for Participating!"
+      },
+      ta: {
+        heroTitle: "உங்கள் குரல் – உங்கள் எதிர்காலம்",
+        heroSubtitle: "2026 தமிழ்நாடு சட்டமன்ற தேர்தல் கருத்து கணிப்பு",
+        startVoting: "வாக்களிக்க தொடங்குங்கள்",
+        selectConstituency: "உங்கள் தொகுதியை தேர்ந்தெடுக்கவும்",
+        searchPlaceholder: "தொகுதியை தேடுங்கள்...",
+        chooseCandidate: "உங்கள் வேட்பாளரை தேர்ந்தெடுக்கவும்",
+        voteSubmitted: "உங்கள் வாக்கு பதிவு செய்யப்பட்டது!",
+        shareVote: "பகிரவும்",
+        voteAgain: "மீண்டும் வாக்களிக்க",
+        nota: "மேலே உள்ள எவரும் இல்லை (NOTA)",
+        poweredBy: "Lunai மூலம் இயக்கப்படுகிறது",
+        tagline: "அநாமதேய • பாதுகாப்பான • ஜனநாயக",
+        nextStep: "அடுத்தது",
+        prevStep: "முந்தையது",
+        submitVote: "வாக்கு சமர்ப்பிக்க",
+        thankYou: "பங்கேற்றதற்கு நன்றி!"
+      }
+    };
+    
+    function App() {
+      const [step, setStep] = useState(0);
+      const [language, setLanguage] = useState('en');
+      const [selectedConstituency, setSelectedConstituency] = useState(null);
+      const [selectedCandidate, setSelectedCandidate] = useState(null);
+      const [searchTerm, setSearchTerm] = useState('');
+      const [showDropdown, setShowDropdown] = useState(false);
+      const mapRef = useRef(null);
+      
+      const t = translations[language];
+      
+      // Filter constituencies based on search
+      const filteredConstituencies = constituencies.filter(c => 
+        c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        c.district.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+      
+      // Group constituencies by district
+      const groupedConstituencies = {};
+      filteredConstituencies.forEach(c => {
+        if (!groupedConstituencies[c.district]) {
+          groupedConstituencies[c.district] = [];
+        }
+        groupedConstituencies[c.district].push(c);
+      });
+      
+      const handleConstituencySelect = (constituency) => {
+        setSelectedConstituency(constituency);
+        setSearchTerm(constituency.name);
+        setShowDropdown(false);
+      };
+      
+      const handleCandidateSelect = (party) => {
+        setSelectedCandidate(party);
+      };
+      
+      const handleSubmitVote = () => {
+        setStep(3);
+        // Confetti effect
+        createConfetti();
+      };
+      
+      const createConfetti = () => {
+        const colors = ['#fbbf24', '#ef4444', '#10b981', '#3b82f6', '#a855f7'];
+        for (let i = 0; i < 50; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+          }, i * 30);
+        }
+      };
+      
+      const handleShare = async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'உங்கள் குரல் – Your Voice',
+              text: 'I just participated in the Tamil Nadu 2026 Election Poll!',
+              url: window.location.href
+            });
+          } catch (err) {
+            console.log('Share failed:', err);
+          }
+        }
+      };
+      
+      const resetVote = () => {
+        setStep(0);
+        setSelectedConstituency(null);
+        setSelectedCandidate(null);
+        setSearchTerm('');
+      };
+      
+      useEffect(() => {
+        if (step === 1 && mapRef.current && !mapRef.current.hasChildNodes()) {
+          initMap();
+        }
+      }, [step]);
+      
+      const initMap = () => {
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, mapRef.current.offsetWidth / mapRef.current.offsetHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        
+        renderer.setSize(mapRef.current.offsetWidth, mapRef.current.offsetHeight);
+        renderer.setClearColor(0x000000, 0);
+        mapRef.current.appendChild(renderer.domElement);
+        
+        // Create Tamil Nadu map shape (simplified)
+        const geometry = new THREE.BoxGeometry(3, 5, 0.3);
+        const material = new THREE.MeshPhongMaterial({ 
+          color: 0x1e3a8a,
+          transparent: true,
+          opacity: 0.7
+        });
+        const mapMesh = new THREE.Mesh(geometry, material);
+        scene.add(mapMesh);
+        
+        // Add constituency markers
+        const markerGeometry = new THREE.SphereGeometry(0.05, 16, 16);
+        const markerMaterial = new THREE.MeshPhongMaterial({ 
+          color: 0xfbbf24,
+          emissive: 0xfbbf24,
+          emissiveIntensity: 0.5
+        });
+        
+        for (let i = 0; i < 20; i++) {
+          const marker = new THREE.Mesh(markerGeometry, markerMaterial);
+          marker.position.set(
+            (Math.random() - 0.5) * 2.5,
+            (Math.random() - 0.5) * 4.5,
+            0.2
+          );
+          scene.add(marker);
+        }
+        
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        directionalLight.position.set(5, 5, 5);
+        scene.add(directionalLight);
+        
+        camera.position.z = 5;
+        
+        // Animation loop
+        let rotation = 0;
+        const animate = () => {
+          requestAnimationFrame(animate);
+          rotation += 0.005;
+          mapMesh.rotation.y = rotation;
+          renderer.render(scene, camera);
+        };
+        animate();
+      };
+      
+      return (
+        <div className="gradient-bg min-h-screen relative overflow-hidden">
+          {/* Particle Background */}
+          {[...Array(20)].map((_, i) => (
+            <div
+              key={i}
+              className="particle"
+              style={{
+                width: Math.random() * 10 + 5 + 'px',
+                height: Math.random() * 10 + 5 + 'px',
+                left: Math.random() * 100 + '%',
+                top: Math.random() * 100 + '%',
+                animationDelay: Math.random() * 20 + 's'
+              }}
+            />
+          ))}
+          
+          {/* Language Toggle */}
+          <div className="absolute top-6 right-6 z-50">
+            <button
+              onClick={() => setLanguage(language === 'en' ? 'ta' : 'en')}
+              className="glass-card px-6 py-3 text-white font-semibold hover:bg-white/10 transition-all"
+            >
+              {language === 'en' ? 'தமிழ்' : 'English'}
+            </button>
+          </div>
+          
+          {/* Main Content */}
+          <div className="container mx-auto px-4 py-12 relative z-10">
+            <AnimatePresence mode="wait">
+              {step === 0 && (
+                <motion.div
+                  key="step0"
+                  initial={{ opacity: 0, y: 50 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -50 }}
+                  transition={{ duration: 0.5 }}
+                  className="flex flex-col items-center justify-center min-h-[80vh] text-center"
+                >
+                  <motion.div
+                    initial={{ scale: 0.8 }}
+                    animate={{ scale: 1 }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                  >
+                    <h1 className="text-5xl md:text-7xl font-bold gradient-text mb-6">
+                      {t.heroTitle}
+                    </h1>
+                    <p className="text-2xl md:text-3xl text-white/80 mb-12">
+                      {t.heroSubtitle}
+                    </p>
+                    <motion.button
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setStep(1)}
+                      className="btn-primary text-white px-12 py-4 rounded-full text-xl font-bold flex items-center gap-3 mx-auto"
+                    >
+                      <span>🎉</span>
+                      {t.startVoting}
+                    </motion.button>
+                  </motion.div>
+                </motion.div>
+              )}
+              
+              {step === 1 && (
+                <motion.div
+                  key="step1"
+                  initial={{ opacity: 0, x: 100 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -100 }}
+                  transition={{ duration: 0.5 }}
+                  className="max-w-7xl mx-auto"
+                >
+                  <h2 className="text-4xl font-bold text-white text-center mb-8">
+                    {t.selectConstituency}
+                  </h2>
+                  
+                  <div className="grid md:grid-cols-2 gap-8">
+                    {/* Search Section */}
+                    <div className="glass-card p-8">
+                      <div className="relative">
+                        <input
+                          type="text"
+                          placeholder={t.searchPlaceholder}
+                          value={searchTerm}
+                          onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setShowDropdown(true);
+                          }}
+                          onFocus={() => setShowDropdown(true)}
+                          className="search-input"
+                        />
+                        
+                        {showDropdown && filteredConstituencies.length > 0 && (
+                          <div className="dropdown absolute w-full z-20">
+                            {Object.keys(groupedConstituencies).map(district => (
+                              <div key={district}>
+                                <div className="px-4 py-2 text-amber-400 font-semibold text-sm">
+                                  {district}
+                                </div>
+                                {groupedConstituencies[district].map(constituency => (
+                                  <div
+                                    key={constituency.id}
+                                    onClick={() => handleConstituencySelect(constituency)}
+                                    className="constituency-option text-white"
+                                  >
+                                    {constituency.name}
+                                  </div>
+                                ))}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      
+                      {selectedConstituency && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="mt-6 p-4 bg-amber-500/20 rounded-lg border border-amber-500/50"
+                        >
+                          <p className="text-white font-semibold text-lg">
+                            📍 {selectedConstituency.name}
+                          </p>
+                          <p className="text-white/70">
+                            {selectedConstituency.district}
+                          </p>
+                        </motion.div>
+                      )}
+                    </div>
+                    
+                    {/* Map Section */}
+                    <div className="glass-card p-4">
+                      <div ref={mapRef} className="map-container" />
+                    </div>
+                  </div>
+                  
+                  {selectedConstituency && (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      className="mt-8 text-center"
+                    >
+                      <button
+                        onClick={() => setStep(2)}
+                        className="btn-primary text-white px-10 py-3 rounded-full text-lg font-bold"
+                      >
+                        {t.nextStep} →
+                      </button>
+                    </motion.div>
+                  )}
+                </motion.div>
+              )}
+              
+              {step === 2 && (
+                <motion.div
+                  key="step2"
+                  initial={{ opacity: 0, x: 100 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -100 }}
+                  transition={{ duration: 0.5 }}
+                  className="max-w-6xl mx-auto"
+                >
+                  <h2 className="text-4xl font-bold text-white text-center mb-4">
+                    {t.chooseCandidate}
+                  </h2>
+                  <p className="text-white/70 text-center mb-8">
+                    {selectedConstituency?.name}
+                  </p>
+                  
+                  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    {parties.map((party, index) => (
+                      <motion.div
+                        key={party.id}
+                        initial={{ opacity: 0, y: 50 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        onClick={() => handleCandidateSelect(party)}
+                        className={`candidate-card glass-card p-6 text-center ${
+                          selectedCandidate?.id === party.id ? 'selected' : ''
+                        }`}
+                      >
+                        <div className="text-6xl mb-4">{party.symbol}</div>
+                        <h3 className="text-xl font-bold text-white mb-2">
+                          {language === 'ta' ? party.nameTamil : party.name}
+                        </h3>
+                        <div className="flex flex-wrap gap-2 justify-center mt-4">
+                          {party.policies.map((policy, i) => (
+                            <span
+                              key={i}
+                              className="text-xs px-3 py-1 rounded-full"
+                              style={{ 
+                                background: `${party.color}30`,
+                                color: party.color,
+                                border: `1px solid ${party.color}`
+                              }}
+                            >
+                              {policy}
+                            </span>
+                          ))}
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                  
+                  {/* NOTA */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 50 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 }}
+                    onClick={() => handleCandidateSelect({ id: 'nota', name: 'NOTA' })}
+                    className={`candidate-card glass-card p-6 text-center max-w-md mx-auto mb-8 ${
+                      selectedCandidate?.id === 'nota' ? 'selected' : ''
+                    }`}
+                  >
+                    <div className="text-4xl mb-2">🚫</div>
+                    <h3 className="text-lg font-bold text-white">
+                      {t.nota}
+                    </h3>
+                  </motion.div>
+                  
+                  <div className="flex justify-center gap-4">
+                    <button
+                      onClick={() => setStep(1)}
+                      className="glass-card px-8 py-3 rounded-full text-white font-bold hover:bg-white/10"
+                    >
+                      ← {t.prevStep}
+                    </button>
+                    {selectedCandidate && (
+                      <motion.button
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        onClick={handleSubmitVote}
+                        className="btn-primary text-white px-10 py-3 rounded-full text-lg font-bold"
+                      >
+                        {t.submitVote} ✓
+                      </motion.button>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+              
+              {step === 3 && (
+                <motion.div
+                  key="step3"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5 }}
+                  className="flex flex-col items-center justify-center min-h-[80vh] text-center"
+                >
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                    className="text-8xl mb-8"
+                  >
+                    🎉
+                  </motion.div>
+                  
+                  <h2 className="text-5xl font-bold gradient-text mb-6">
+                    {t.voteSubmitted}
+                  </h2>
+                  
+                  <p className="text-2xl text-white/80 mb-8">
+                    {t.thankYou}
+                  </p>
+                  
+                  <div className="glass-card p-6 mb-8 max-w-md">
+                    <p className="text-white font-semibold text-lg mb-2">
+                      📍 {selectedConstituency?.name}
+                    </p>
+                    <p className="text-white/70 text-lg">
+                      {selectedCandidate?.id === 'nota' 
+                        ? t.nota 
+                        : (language === 'ta' ? selectedCandidate?.nameTamil : selectedCandidate?.name)}
+                    </p>
+                  </div>
+                  
+                  <div className="flex gap-4">
+                    <button
+                      onClick={handleShare}
+                      className="glass-card px-8 py-3 rounded-full text-white font-bold hover:bg-white/10 flex items-center gap-2"
+                    >
+                      📤 {t.shareVote}
+                    </button>
+                    <button
+                      onClick={resetVote}
+                      className="btn-primary text-white px-8 py-3 rounded-full font-bold"
+                    >
+                      🔄 {t.voteAgain}
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          
+          {/* Footer */}
+          <div className="fixed bottom-6 left-0 right-0 text-center z-50">
+            <div className="glass-card inline-block px-6 py-3">
+              <p className="text-white font-semibold flex items-center gap-2 justify-center">
+                <span>📈</span>
+                {t.poweredBy}
+              </p>
+              <p className="text-white/60 text-sm">
+                {t.tagline}
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+    }
+    
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

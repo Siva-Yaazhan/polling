@@ -1,0 +1,1406 @@
+[
+  {
+    "id": 1,
+    "name": "Gummidipoondi",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 2,
+    "name": "Ponneri",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 3,
+    "name": "Tiruttani",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 4,
+    "name": "Thiruvallur",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 5,
+    "name": "Poonamallee",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 6,
+    "name": "Avadi",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 7,
+    "name": "Maduravoyal",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 8,
+    "name": "Ambattur",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 9,
+    "name": "Madavaram",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 10,
+    "name": "Thiruvottiyur",
+    "region": "Tiruvallur",
+    "district": "Tiruvallur"
+  },
+  {
+    "id": 11,
+    "name": "Dr. Radhakrishnan Nagar",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 12,
+    "name": "Perambur",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 13,
+    "name": "Kolathur",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 14,
+    "name": "Villivakkam",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 15,
+    "name": "Thiru-Vi-Ka-Nagar",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 16,
+    "name": "Egmore",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 17,
+    "name": "Royapuram",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 18,
+    "name": "Harbour",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 19,
+    "name": "Chepauk-Thiruvallikeni",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 20,
+    "name": "Thousand Lights",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 21,
+    "name": "Anna Nagar",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 22,
+    "name": "Virugampakkam",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 23,
+    "name": "Saidapet",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 24,
+    "name": "Thiyagaraya Nagar",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 25,
+    "name": "Mylapore",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 26,
+    "name": "Velachery",
+    "region": "Chennai",
+    "district": "Chennai"
+  },
+  {
+    "id": 27,
+    "name": "Sholinganallur",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 28,
+    "name": "Alandur",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 29,
+    "name": "Sriperumbudur",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 30,
+    "name": "Pallavaram",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 31,
+    "name": "Tambaram",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 32,
+    "name": "Chengalpattu",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 33,
+    "name": "Thiruporur",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 34,
+    "name": "Cheyyur",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 35,
+    "name": "Madurantakam",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 36,
+    "name": "Uthiramerur",
+    "region": "Chengalpattu",
+    "district": "Chengalpattu"
+  },
+  {
+    "id": 37,
+    "name": "Kancheepuram",
+    "region": "Kancheepuram",
+    "district": "Kancheepuram"
+  },
+  {
+    "id": 38,
+    "name": "Arakkonam",
+    "region": "Ranipet",
+    "district": "Ranipet"
+  },
+  {
+    "id": 39,
+    "name": "Sholingur",
+    "region": "Ranipet",
+    "district": "Ranipet"
+  },
+  {
+    "id": 40,
+    "name": "Katpadi",
+    "region": "Vellore",
+    "district": "Vellore"
+  },
+  {
+    "id": 41,
+    "name": "Ranipet",
+    "region": "Ranipet",
+    "district": "Ranipet"
+  },
+  {
+    "id": 42,
+    "name": "Arcot",
+    "region": "Ranipet",
+    "district": "Ranipet"
+  },
+  {
+    "id": 43,
+    "name": "Vellore",
+    "region": "Vellore",
+    "district": "Vellore"
+  },
+  {
+    "id": 44,
+    "name": "Anaikattu",
+    "region": "Vellore",
+    "district": "Vellore"
+  },
+  {
+    "id": 45,
+    "name": "Kilvaithinankuppam",
+    "region": "Tiruvannamalai",
+    "district": "Tiruvannamalai"
+  },
+  {
+    "id": 46,
+    "name": "Gudiyattam",
+    "region": "Vellore",
+    "district": "Vellore"
+  },
+  {
+    "id": 47,
+    "name": "Vaniyambadi",
+    "region": "Tirupattur",
+    "district": "Tirupattur"
+  },
+  {
+    "id": 48,
+    "name": "Ambur",
+    "region": "Tirupattur",
+    "district": "Tirupattur"
+  },
+  {
+    "id": 49,
+    "name": "Jolarpet",
+    "region": "Tirupattur",
+    "district": "Tirupattur"
+  },
+  {
+    "id": 50,
+    "name": "Tirupattur",
+    "region": "Tirupattur",
+    "district": "Tirupattur"
+  },
+  {
+    "id": 51,
+    "name": "Uthangarai",
+    "region": "Krishnagiri",
+    "district": "Krishnagiri"
+  },
+  {
+    "id": 52,
+    "name": "Bargur",
+    "region": "Krishnagiri",
+    "district": "Krishnagiri"
+  },
+  {
+    "id": 53,
+    "name": "Krishnagiri",
+    "region": "Krishnagiri",
+    "district": "Krishnagiri"
+  },
+  {
+    "id": 54,
+    "name": "Veppanahalli",
+    "region": "Krishnagiri",
+    "district": "Krishnagiri"
+  },
+  {
+    "id": 55,
+    "name": "Hosur",
+    "region": "Krishnagiri",
+    "district": "Krishnagiri"
+  },
+  {
+    "id": 56,
+    "name": "Thalli",
+    "region": "Krishnagiri",
+    "district": "Krishnagiri"
+  },
+  {
+    "id": 57,
+    "name": "Palacode",
+    "region": "Dharmapuri",
+    "district": "Dharmapuri"
+  },
+  {
+    "id": 58,
+    "name": "Pennagaram",
+    "region": "Dharmapuri",
+    "district": "Dharmapuri"
+  },
+  {
+    "id": 59,
+    "name": "Dharmapuri",
+    "region": "Dharmapuri",
+    "district": "Dharmapuri"
+  },
+  {
+    "id": 60,
+    "name": "Pappireddipatti",
+    "region": "Dharmapuri",
+    "district": "Dharmapuri"
+  },
+  {
+    "id": 61,
+    "name": "Harur",
+    "region": "Dharmapuri",
+    "district": "Dharmapuri"
+  },
+  {
+    "id": 62,
+    "name": "Chengam",
+    "region": "Tiruvannamalai",
+    "district": "Tiruvannamalai"
+  },
+  {
+    "id": 63,
+    "name": "Tiruvannamalai",
+    "region": "Tiruvannamalai",
+    "district": "Tiruvannamalai"
+  },
+  {
+    "id": 64,
+    "name": "Kilpennathur",
+    "region": "Tiruvannamalai",
+    "district": "Tiruvannamalai"
+  },
+  {
+    "id": 65,
+    "name": "Kalasapakkam",
+    "region": "Tiruvannamalai",
+    "district": "Tiruvannamalai"
+  },
+  {
+    "id": 66,
+    "name": "Polur",
+    "region": "Tiruvannamalai",
+    "district": "Tiruvannamalai"
+  },
+  {
+    "id": 67,
+    "name": "Arani",
+    "region": "Tiruvannamalai",
+    "district": "Tiruvannamalai"
+  },
+  {
+    "id": 68,
+    "name": "Cheyyar",
+    "region": "Tiruvannamalai",
+    "district": "Tiruvannamalai"
+  },
+  {
+    "id": 69,
+    "name": "Vandavasi",
+    "region": "Tiruvannamalai",
+    "district": "Tiruvannamalai"
+  },
+  {
+    "id": 70,
+    "name": "Gingee",
+    "region": "Villupuram",
+    "district": "Villupuram"
+  },
+  {
+    "id": 71,
+    "name": "Mailam",
+    "region": "Villupuram",
+    "district": "Villupuram"
+  },
+  {
+    "id": 72,
+    "name": "Tindivanam",
+    "region": "Villupuram",
+    "district": "Villupuram"
+  },
+  {
+    "id": 73,
+    "name": "Vanur",
+    "region": "Villupuram",
+    "district": "Villupuram"
+  },
+  {
+    "id": 74,
+    "name": "Villupuram",
+    "region": "Villupuram",
+    "district": "Villupuram"
+  },
+  {
+    "id": 75,
+    "name": "Vikravandi",
+    "region": "Villupuram",
+    "district": "Villupuram"
+  },
+  {
+    "id": 76,
+    "name": "Tirukkoyilur",
+    "region": "Villupuram",
+    "district": "Villupuram"
+  },
+  {
+    "id": 77,
+    "name": "Ulundurpettai",
+    "region": "Kallakurichi",
+    "district": "Kallakurichi"
+  },
+  {
+    "id": 78,
+    "name": "Rishivandiyam",
+    "region": "Kallakurichi",
+    "district": "Kallakurichi"
+  },
+  {
+    "id": 79,
+    "name": "Sankarapuram",
+    "region": "Kallakurichi",
+    "district": "Kallakurichi"
+  },
+  {
+    "id": 80,
+    "name": "Kallakurichi",
+    "region": "Kallakurichi",
+    "district": "Kallakurichi"
+  },
+  {
+    "id": 81,
+    "name": "Gangavalli",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 82,
+    "name": "Attur",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 83,
+    "name": "Yercaud",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 84,
+    "name": "Omalur",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 85,
+    "name": "Mettur",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 86,
+    "name": "Edappadi",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 87,
+    "name": "Sankari",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 88,
+    "name": "Salem North",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 89,
+    "name": "Salem South",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 90,
+    "name": "Salem West",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 91,
+    "name": "Veerapandi",
+    "region": "Salem",
+    "district": "Salem"
+  },
+  {
+    "id": 92,
+    "name": "Rasipuram",
+    "region": "Namakkal",
+    "district": "Namakkal"
+  },
+  {
+    "id": 93,
+    "name": "Senthamangalam",
+    "region": "Namakkal",
+    "district": "Namakkal"
+  },
+  {
+    "id": 94,
+    "name": "Namakkal",
+    "region": "Namakkal",
+    "district": "Namakkal"
+  },
+  {
+    "id": 95,
+    "name": "Paramathi-Velur",
+    "region": "Namakkal",
+    "district": "Namakkal"
+  },
+  {
+    "id": 96,
+    "name": "Tiruchengodu",
+    "region": "Namakkal",
+    "district": "Namakkal"
+  },
+  {
+    "id": 97,
+    "name": "Kumarapalayam",
+    "region": "Namakkal",
+    "district": "Namakkal"
+  },
+  {
+    "id": 98,
+    "name": "Erode East",
+    "region": "Erode",
+    "district": "Erode"
+  },
+  {
+    "id": 99,
+    "name": "Erode West",
+    "region": "Erode",
+    "district": "Erode"
+  },
+  {
+    "id": 100,
+    "name": "Modakkurichi",
+    "region": "Erode",
+    "district": "Erode"
+  },
+  {
+    "id": 101,
+    "name": "Dharapuram",
+    "region": "Tiruppur",
+    "district": "Tiruppur"
+  },
+  {
+    "id": 102,
+    "name": "Kangayam",
+    "region": "Tiruppur",
+    "district": "Tiruppur"
+  },
+  {
+    "id": 103,
+    "name": "Perundurai",
+    "region": "Erode",
+    "district": "Erode"
+  },
+  {
+    "id": 104,
+    "name": "Bhavani",
+    "region": "Erode",
+    "district": "Erode"
+  },
+  {
+    "id": 105,
+    "name": "Anthiyur",
+    "region": "Erode",
+    "district": "Erode"
+  },
+  {
+    "id": 106,
+    "name": "Gobichettipalayam",
+    "region": "Erode",
+    "district": "Erode"
+  },
+  {
+    "id": 107,
+    "name": "Bhavanisagar",
+    "region": "Erode",
+    "district": "Erode"
+  },
+  {
+    "id": 108,
+    "name": "Udhagamandalam",
+    "region": "Nilgiris",
+    "district": "Nilgiris"
+  },
+  {
+    "id": 109,
+    "name": "Gudalur",
+    "region": "Nilgiris",
+    "district": "Nilgiris"
+  },
+  {
+    "id": 110,
+    "name": "Coonoor",
+    "region": "Nilgiris",
+    "district": "Nilgiris"
+  },
+  {
+    "id": 111,
+    "name": "Mettuppalayam",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 112,
+    "name": "Avanashi",
+    "region": "Tiruppur",
+    "district": "Tiruppur"
+  },
+  {
+    "id": 113,
+    "name": "Tiruppur North",
+    "region": "Tiruppur",
+    "district": "Tiruppur"
+  },
+  {
+    "id": 114,
+    "name": "Tiruppur South",
+    "region": "Tiruppur",
+    "district": "Tiruppur"
+  },
+  {
+    "id": 115,
+    "name": "Palladam",
+    "region": "Tiruppur",
+    "district": "Tiruppur"
+  },
+  {
+    "id": 116,
+    "name": "Sulur",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 117,
+    "name": "Kavundampalayam",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 118,
+    "name": "Coimbatore North",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 119,
+    "name": "Thondamuthur",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 120,
+    "name": "Coimbatore South",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 121,
+    "name": "Singanallur",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 122,
+    "name": "Kinathukadavu",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 123,
+    "name": "Pollachi",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 124,
+    "name": "Valparai",
+    "region": "Coimbatore",
+    "district": "Coimbatore"
+  },
+  {
+    "id": 125,
+    "name": "Udumalpet",
+    "region": "Tiruppur",
+    "district": "Tiruppur"
+  },
+  {
+    "id": 126,
+    "name": "Madathukulam",
+    "region": "Tiruppur",
+    "district": "Tiruppur"
+  },
+  {
+    "id": 127,
+    "name": "Palani",
+    "region": "Dindigul",
+    "district": "Dindigul"
+  },
+  {
+    "id": 128,
+    "name": "Oddanchatram",
+    "region": "Dindigul",
+    "district": "Dindigul"
+  },
+  {
+    "id": 129,
+    "name": "Athoor",
+    "region": "Dindigul",
+    "district": "Dindigul"
+  },
+  {
+    "id": 130,
+    "name": "Nilakkottai",
+    "region": "Dindigul",
+    "district": "Dindigul"
+  },
+  {
+    "id": 131,
+    "name": "Natham",
+    "region": "Dindigul",
+    "district": "Dindigul"
+  },
+  {
+    "id": 132,
+    "name": "Vedasandur",
+    "region": "Dindigul",
+    "district": "Dindigul"
+  },
+  {
+    "id": 133,
+    "name": "Dindigul",
+    "region": "Dindigul",
+    "district": "Dindigul"
+  },
+  {
+    "id": 134,
+    "name": "Aravakurichi",
+    "region": "Karur",
+    "district": "Karur"
+  },
+  {
+    "id": 135,
+    "name": "Karur",
+    "region": "Karur",
+    "district": "Karur"
+  },
+  {
+    "id": 136,
+    "name": "Krishnarayapuram",
+    "region": "Karur",
+    "district": "Karur"
+  },
+  {
+    "id": 137,
+    "name": "Kulithalai",
+    "region": "Karur",
+    "district": "Karur"
+  },
+  {
+    "id": 138,
+    "name": "Manapparai",
+    "region": "Tiruchirappalli",
+    "district": "Tiruchirappalli"
+  },
+  {
+    "id": 139,
+    "name": "Srirangam",
+    "region": "Tiruchirappalli",
+    "district": "Tiruchirappalli"
+  },
+  {
+    "id": 140,
+    "name": "Tiruchirappalli West",
+    "region": "Tiruchirappalli",
+    "district": "Tiruchirappalli"
+  },
+  {
+    "id": 141,
+    "name": "Tiruchirappalli East",
+    "region": "Tiruchirappalli",
+    "district": "Tiruchirappalli"
+  },
+  {
+    "id": 142,
+    "name": "Lalgudi",
+    "region": "Tiruchirappalli",
+    "district": "Tiruchirappalli"
+  },
+  {
+    "id": 143,
+    "name": "Manachanallur",
+    "region": "Tiruchirappalli",
+    "district": "Tiruchirappalli"
+  },
+  {
+    "id": 144,
+    "name": "Musiri",
+    "region": "Tiruchirappalli",
+    "district": "Tiruchirappalli"
+  },
+  {
+    "id": 145,
+    "name": "Thuraiyur",
+    "region": "Tiruchirappalli",
+    "district": "Tiruchirappalli"
+  },
+  {
+    "id": 146,
+    "name": "Perambalur",
+    "region": "Perambalur",
+    "district": "Perambalur"
+  },
+  {
+    "id": 147,
+    "name": "Kunnam",
+    "region": "Perambalur",
+    "district": "Perambalur"
+  },
+  {
+    "id": 148,
+    "name": "Ariyalur",
+    "region": "Ariyalur",
+    "district": "Ariyalur"
+  },
+  {
+    "id": 149,
+    "name": "Jayankondam",
+    "region": "Ariyalur",
+    "district": "Ariyalur"
+  },
+  {
+    "id": 150,
+    "name": "Tittakudi",
+    "region": "Cuddalore",
+    "district": "Cuddalore"
+  },
+  {
+    "id": 151,
+    "name": "Vriddhachalam",
+    "region": "Cuddalore",
+    "district": "Cuddalore"
+  },
+  {
+    "id": 152,
+    "name": "Neyveli",
+    "region": "Cuddalore",
+    "district": "Cuddalore"
+  },
+  {
+    "id": 153,
+    "name": "Panruti",
+    "region": "Cuddalore",
+    "district": "Cuddalore"
+  },
+  {
+    "id": 154,
+    "name": "Cuddalore",
+    "region": "Cuddalore",
+    "district": "Cuddalore"
+  },
+  {
+    "id": 155,
+    "name": "Kurinjipadi",
+    "region": "Cuddalore",
+    "district": "Cuddalore"
+  },
+  {
+    "id": 156,
+    "name": "Bhuvanagiri",
+    "region": "Cuddalore",
+    "district": "Cuddalore"
+  },
+  {
+    "id": 157,
+    "name": "Chidambaram",
+    "region": "Cuddalore",
+    "district": "Cuddalore"
+  },
+  {
+    "id": 158,
+    "name": "Kattumannarkoil",
+    "region": "Cuddalore",
+    "district": "Cuddalore"
+  },
+  {
+    "id": 159,
+    "name": "Sirkazhi",
+    "region": "Mayiladuthurai",
+    "district": "Mayiladuthurai"
+  },
+  {
+    "id": 160,
+    "name": "Mayiladuthurai",
+    "region": "Mayiladuthurai",
+    "district": "Mayiladuthurai"
+  },
+  {
+    "id": 161,
+    "name": "Poompuhar",
+    "region": "Mayiladuthurai",
+    "district": "Mayiladuthurai"
+  },
+  {
+    "id": 162,
+    "name": "Nagapattinam",
+    "region": "Nagapattinam",
+    "district": "Nagapattinam"
+  },
+  {
+    "id": 163,
+    "name": "Kilvelur",
+    "region": "Nagapattinam",
+    "district": "Nagapattinam"
+  },
+  {
+    "id": 164,
+    "name": "Vedaranyam",
+    "region": "Nagapattinam",
+    "district": "Nagapattinam"
+  },
+  {
+    "id": 165,
+    "name": "Thiruthuraipoondi",
+    "region": "Tiruvarur",
+    "district": "Tiruvarur"
+  },
+  {
+    "id": 166,
+    "name": "Mannargudi",
+    "region": "Tiruvarur",
+    "district": "Tiruvarur"
+  },
+  {
+    "id": 167,
+    "name": "Thiruvarur",
+    "region": "Tiruvarur",
+    "district": "Tiruvarur"
+  },
+  {
+    "id": 168,
+    "name": "Nannilam",
+    "region": "Tiruvarur",
+    "district": "Tiruvarur"
+  },
+  {
+    "id": 169,
+    "name": "Thiruvidaimarudur",
+    "region": "Thanjavur",
+    "district": "Thanjavur"
+  },
+  {
+    "id": 170,
+    "name": "Kumbakonam",
+    "region": "Thanjavur",
+    "district": "Thanjavur"
+  },
+  {
+    "id": 171,
+    "name": "Papanasam",
+    "region": "Thanjavur",
+    "district": "Thanjavur"
+  },
+  {
+    "id": 172,
+    "name": "Thiruvaiyaru",
+    "region": "Thanjavur",
+    "district": "Thanjavur"
+  },
+  {
+    "id": 173,
+    "name": "Thanjavur",
+    "region": "Thanjavur",
+    "district": "Thanjavur"
+  },
+  {
+    "id": 174,
+    "name": "Orathanadu",
+    "region": "Thanjavur",
+    "district": "Thanjavur"
+  },
+  {
+    "id": 175,
+    "name": "Pattukkottai",
+    "region": "Thanjavur",
+    "district": "Thanjavur"
+  },
+  {
+    "id": 176,
+    "name": "Peravurani",
+    "region": "Thanjavur",
+    "district": "Thanjavur"
+  },
+  {
+    "id": 177,
+    "name": "Gandaravakottai",
+    "region": "Pudukkottai",
+    "district": "Pudukkottai"
+  },
+  {
+    "id": 178,
+    "name": "Viralimalai",
+    "region": "Pudukkottai",
+    "district": "Pudukkottai"
+  },
+  {
+    "id": 179,
+    "name": "Pudukkottai",
+    "region": "Pudukkottai",
+    "district": "Pudukkottai"
+  },
+  {
+    "id": 180,
+    "name": "Alangudi",
+    "region": "Pudukkottai",
+    "district": "Pudukkottai"
+  },
+  {
+    "id": 181,
+    "name": "Aranthangi",
+    "region": "Pudukkottai",
+    "district": "Pudukkottai"
+  },
+  {
+    "id": 182,
+    "name": "Karaikudi",
+    "region": "Sivaganga",
+    "district": "Sivaganga"
+  },
+  {
+    "id": 183,
+    "name": "Tirupathur",
+    "region": "Sivaganga",
+    "district": "Sivaganga"
+  },
+  {
+    "id": 184,
+    "name": "Sivaganga",
+    "region": "Sivaganga",
+    "district": "Sivaganga"
+  },
+  {
+    "id": 185,
+    "name": "Manamadurai",
+    "region": "Sivaganga",
+    "district": "Sivaganga"
+  },
+  {
+    "id": 186,
+    "name": "Melur",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 187,
+    "name": "Madurai East",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 188,
+    "name": "Sholavandan",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 189,
+    "name": "Madurai North",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 190,
+    "name": "Madurai South",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 191,
+    "name": "Madurai Central",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 192,
+    "name": "Madurai West",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 193,
+    "name": "Thiruparankundram",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 194,
+    "name": "Thirumangalam",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 195,
+    "name": "Usilampatti",
+    "region": "Madurai",
+    "district": "Madurai"
+  },
+  {
+    "id": 196,
+    "name": "Andipatti",
+    "region": "Theni",
+    "district": "Theni"
+  },
+  {
+    "id": 197,
+    "name": "Periyakulam",
+    "region": "Theni",
+    "district": "Theni"
+  },
+  {
+    "id": 198,
+    "name": "Bodinayakanur",
+    "region": "Theni",
+    "district": "Theni"
+  },
+  {
+    "id": 199,
+    "name": "Cumbum",
+    "region": "Theni",
+    "district": "Theni"
+  },
+  {
+    "id": 200,
+    "name": "Rajapalayam",
+    "region": "Virudhunagar",
+    "district": "Virudhunagar"
+  },
+  {
+    "id": 201,
+    "name": "Srivilliputhur",
+    "region": "Virudhunagar",
+    "district": "Virudhunagar"
+  },
+  {
+    "id": 202,
+    "name": "Sattur",
+    "region": "Virudhunagar",
+    "district": "Virudhunagar"
+  },
+  {
+    "id": 203,
+    "name": "Sivakasi",
+    "region": "Virudhunagar",
+    "district": "Virudhunagar"
+  },
+  {
+    "id": 204,
+    "name": "Virudhunagar",
+    "region": "Virudhunagar",
+    "district": "Virudhunagar"
+  },
+  {
+    "id": 205,
+    "name": "Aruppukkottai",
+    "region": "Virudhunagar",
+    "district": "Virudhunagar"
+  },
+  {
+    "id": 206,
+    "name": "Tiruchuli",
+    "region": "Ramanathapuram",
+    "district": "Ramanathapuram"
+  },
+  {
+    "id": 207,
+    "name": "Paramakudi",
+    "region": "Ramanathapuram",
+    "district": "Ramanathapuram"
+  },
+  {
+    "id": 208,
+    "name": "Tiruvadanai",
+    "region": "Ramanathapuram",
+    "district": "Ramanathapuram"
+  },
+  {
+    "id": 209,
+    "name": "Ramanathapuram",
+    "region": "Ramanathapuram",
+    "district": "Ramanathapuram"
+  },
+  {
+    "id": 210,
+    "name": "Mudhukulathur",
+    "region": "Ramanathapuram",
+    "district": "Ramanathapuram"
+  },
+  {
+    "id": 211,
+    "name": "Vilathikulam",
+    "region": "Thoothukudi",
+    "district": "Thoothukudi"
+  },
+  {
+    "id": 212,
+    "name": "Thoothukkudi",
+    "region": "Thoothukudi",
+    "district": "Thoothukudi"
+  },
+  {
+    "id": 213,
+    "name": "Tiruchendur",
+    "region": "Thoothukudi",
+    "district": "Thoothukudi"
+  },
+  {
+    "id": 214,
+    "name": "Srivaikuntam",
+    "region": "Thoothukudi",
+    "district": "Thoothukudi"
+  },
+  {
+    "id": 215,
+    "name": "Ottapidaram",
+    "region": "Thoothukudi",
+    "district": "Thoothukudi"
+  },
+  {
+    "id": 216,
+    "name": "Kovilpatti",
+    "region": "Thoothukudi",
+    "district": "Thoothukudi"
+  },
+  {
+    "id": 217,
+    "name": "Sankarankovil",
+    "region": "Tenkasi",
+    "district": "Tenkasi"
+  },
+  {
+    "id": 218,
+    "name": "Vasudevanallur",
+    "region": "Tenkasi",
+    "district": "Tenkasi"
+  },
+  {
+    "id": 219,
+    "name": "Kadayanallur",
+    "region": "Tenkasi",
+    "district": "Tenkasi"
+  },
+  {
+    "id": 220,
+    "name": "Tenkasi",
+    "region": "Tenkasi",
+    "district": "Tenkasi"
+  },
+  {
+    "id": 221,
+    "name": "Alangulam",
+    "region": "Tenkasi",
+    "district": "Tenkasi"
+  },
+  {
+    "id": 222,
+    "name": "Tirunelveli",
+    "region": "Tirunelveli",
+    "district": "Tirunelveli"
+  },
+  {
+    "id": 223,
+    "name": "Ambasamudram",
+    "region": "Tirunelveli",
+    "district": "Tirunelveli"
+  },
+  {
+    "id": 224,
+    "name": "Palayamkottai",
+    "region": "Tirunelveli",
+    "district": "Tirunelveli"
+  },
+  {
+    "id": 225,
+    "name": "Nanguneri",
+    "region": "Tirunelveli",
+    "district": "Tirunelveli"
+  },
+  {
+    "id": 226,
+    "name": "Radhapuram",
+    "region": "Tirunelveli",
+    "district": "Tirunelveli"
+  },
+  {
+    "id": 227,
+    "name": "Kanniyakumari",
+    "region": "Kanniyakumari",
+    "district": "Kanniyakumari"
+  },
+  {
+    "id": 228,
+    "name": "Nagercoil",
+    "region": "Kanniyakumari",
+    "district": "Kanniyakumari"
+  },
+  {
+    "id": 229,
+    "name": "Colachal",
+    "region": "Kanniyakumari",
+    "district": "Kanniyakumari"
+  },
+  {
+    "id": 230,
+    "name": "Padmanabhapuram",
+    "region": "Kanniyakumari",
+    "district": "Kanniyakumari"
+  },
+  {
+    "id": 231,
+    "name": "Vilavancode",
+    "region": "Kanniyakumari",
+    "district": "Kanniyakumari"
+  },
+  {
+    "id": 232,
+    "name": "Killiyoor",
+    "region": "Kanniyakumari",
+    "district": "Kanniyakumari"
+  },
+  {
+    "id": 233,
+    "name": "Radhapuram",
+    "region": "Kanniyakumari",
+    "district": "Kanniyakumari"
+  },
+  {
+    "id": 234,
+    "name": "Nagercoil",
+    "region": "Kanniyakumari",
+    "district": "Kanniyakumari"
+  }
+]
